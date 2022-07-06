@@ -1,0 +1,33 @@
+module top_module (
+    input clk,
+    input reset,   // Synchronous active-high reset
+    output [3:1] ena,
+    output [15:0] q);
+
+    wire [3:0] c1, c2, c3, c4;
+
+    decade_cnt c1s (reset, clk, 1'b1, q[3:0]);
+    decade_cnt c2s (reset, clk, ena[1], q[7:4]);
+    decade_cnt c3s (reset, clk, ena[2], q[11:8]);
+    decade_cnt c4s (reset, clk, ena[3], q[15:12]);
+
+    assign ena = {q[11:0] == 12'h999, q[7:0] == 8'h99, q[3:0] == 4'h9};
+
+endmodule
+
+module decade_cnt (
+    input reset,
+    input clk,
+    input en,
+    output [3:0] Q
+);
+
+    always @(posedge clk) begin
+        if (reset || Q == 9) begin
+            Q <= 0;
+        end
+        else begin
+            Q <= Q + 1;
+        end
+    end
+endmodule
