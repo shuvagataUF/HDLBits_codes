@@ -11,7 +11,7 @@ module top_module (
     decade_cnt c3s (reset, clk, ena[2], q[11:8]);
     decade_cnt c4s (reset, clk, ena[3], q[15:12]);
 
-    assign ena = {q[11:0] == 12'h999, q[7:0] == 8'h99, q[3:0] == 4'h9};
+    assign ena = {q[11:8] == 4'h9 && (& ena[2:1]), ena[1] && q[7:4] == 4'h9, q[3:0] == 4'h9};
 
 endmodule
 
