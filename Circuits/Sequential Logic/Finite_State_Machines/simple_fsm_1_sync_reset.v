@@ -1,0 +1,37 @@
+module top_module(
+    input clk,
+    input reset,    // Synchronous reset to state B
+    input in,
+    output out);//  
+
+    parameter A=0, B=1; 
+    reg state, next_state;
+
+    always @(*) begin    // This is a combinational always block
+        // State transition logic
+        case (state)
+            A: begin
+                if (in) next_state <= A;
+                else next_state <= B;
+            end
+            B: begin
+                if (in) next_state <= B;
+                else next_state <= A;
+            end
+            default: next_state <= B; 
+        endcase
+    end
+
+    always @(posedge clk) begin    // This is a sequential always block
+        // State flip-flops with asynchronous reset
+        if(reset) begin
+            state <= B;
+        end
+        else state <= next_state;
+    end
+
+    // Output logic
+    // assign out = (state == ...);
+    assign out = (state == B);
+
+endmodule
